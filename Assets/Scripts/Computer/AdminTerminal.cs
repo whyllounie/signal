@@ -1,0 +1,48 @@
+using System;
+using TMPro;
+using UnityEngine;
+
+public class AdminTerminal : MonoBehaviour
+{
+    private string adminAnswer = "ERROR";
+
+    private string _adminCommand = "keep";
+    
+    private TerminalManager _terminalManager;
+    
+    public TMP_Text _adminText;
+    private string _start = "[ADMIN]";
+
+    void Start()
+    {
+        _terminalManager = GameObject.FindGameObjectWithTag("TerminalManager").GetComponent<TerminalManager>();
+    }
+    
+    void Update()
+    {
+        if (_terminalManager == null || _adminText == null)
+            return;
+        
+        _adminCommand = _terminalManager.getAdminCommand();
+
+        if (!String.IsNullOrEmpty(_adminCommand))
+        {
+            switch (_adminCommand)
+            {
+                case "simplify":
+                    adminAnswer = "Request has been accepted, question was simplified";
+                    break;
+                case "keep":
+                    adminAnswer = "Request has been accepted, question was keep";
+                    break;
+                case "next":
+                    adminAnswer = "Good job for today, see you tomorrow";
+                    break;
+                default:
+                    break;
+            }
+            Debug.Log(adminAnswer);
+            _adminText.text = $"{_start} {adminAnswer}";
+        }
+    }
+}
