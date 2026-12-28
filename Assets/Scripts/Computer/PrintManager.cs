@@ -27,7 +27,7 @@ public class PrintManager : MonoBehaviour
         if (!string.IsNullOrEmpty(nextLine) && nextLine != _printStr)
         {
             _printStr = nextLine;
-            printHistory.Add(_printStr);
+            printHistory.Insert(0, _printStr);
             _printText.text = string.Join("\n", printHistory);
         }
     }

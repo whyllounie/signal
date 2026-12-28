@@ -111,8 +111,17 @@ public class TerminalManager : MonoBehaviour
                                 lateCommand.AddRange(_connectingAnswer);
                                 break;
                             
+                            //admin commands
                             case "keep":
                                 _adminCommand = "keep";
+                                break;
+                            
+                            case "simplify":
+                                _adminCommand = "simplify";
+                                break;
+                            
+                            case "next":
+                                _adminCommand = "next";
                                 break;
                                 
                             

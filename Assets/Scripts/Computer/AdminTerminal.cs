@@ -1,9 +1,13 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
 public class AdminTerminal : MonoBehaviour
 {
+    string tip1 = "WELCOME, NEW EMPLOYEE";
+    string tip2 = "Your terminal awaits input.\nType 'help' to proceed.";
+    
     private string adminAnswer = "ERROR";
 
     private string _adminCommand = "keep";
@@ -16,6 +20,11 @@ public class AdminTerminal : MonoBehaviour
     void Start()
     {
         _terminalManager = GameObject.FindGameObjectWithTag("TerminalManager").GetComponent<TerminalManager>();
+
+        if (_adminText != null)
+        {
+            _adminText.text = _start + " " + tip1 +  "\n" + tip2;
+        }
     }
     
     void Update()
