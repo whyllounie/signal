@@ -44,7 +44,10 @@ public class TerminalManager : MonoBehaviour
     
     public string getAdminCommand()
     {
-        return _adminCommand;
+        string command = _adminCommand;
+        _adminCommand = "";
+
+        return command;
     }
     //
     //test2

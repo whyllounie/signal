@@ -16,6 +16,8 @@ public class AdminTerminal : MonoBehaviour
     
     public TMP_Text _adminText;
     private string _start = "[ADMIN]";
+    
+    [SerializeField] private Subtitles _subtitles;
 
     void Start()
     {
@@ -46,6 +48,7 @@ public class AdminTerminal : MonoBehaviour
                     break;
                 case "next":
                     adminAnswer = "Good job for today, see you tomorrow";
+                    _subtitles.Enable("Thanks");
                     break;
                 default:
                     break;
