@@ -18,6 +18,8 @@ public class AdminTerminal : MonoBehaviour
     private string _start = "[ADMIN]";
     
     [SerializeField] private Subtitles _subtitles;
+    
+    public event Action OnNextCommand;
 
     void Start()
     {
@@ -48,7 +50,8 @@ public class AdminTerminal : MonoBehaviour
                     break;
                 case "next":
                     adminAnswer = "Good job for today, see you tomorrow";
-                    _subtitles.Enable("Thanks");
+                    ExecuteCommand();
+                    // _subtitles.Enable("Thanks");
                     break;
                 default:
                     break;
@@ -56,5 +59,12 @@ public class AdminTerminal : MonoBehaviour
             Debug.Log(adminAnswer);
             _adminText.text = $"{_start} {adminAnswer}";
         }
+    }
+
+    public void ExecuteCommand()
+    {
+        Debug.Log("Work!");
+        
+        OnNextCommand?.Invoke();
     }
 }
